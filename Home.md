@@ -9,7 +9,9 @@ Terminal-> "Implicit LF in every CR" checked
 
 K4-51 System Words:
 
-`iicr`   
+| Word | Function |
+|------|----------|
+|`iicr`| I2C Read |  
 `iicw`   
 `delay`   
 `spir`   
