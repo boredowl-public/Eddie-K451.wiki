@@ -16,5 +16,5 @@ K4-51 System Words:
 |`delay`|   
 |`spir`|   
 |`spi` |  
-|`rdio`|   
+|`rdio`| Local Input Read | `rdio -> x`, puts 6 bits on stack, active high 
 |`wrio`|   
