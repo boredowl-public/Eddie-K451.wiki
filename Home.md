@@ -26,7 +26,7 @@ K4-51 System Words:
 |------|----------|------|
 |`iicr`| I2C Read | `<addr> <n> iicr -> <buffer>` : reads n bytes from i2c at addr into buffer. Address of buffer is pushed |  
 |`iicw`| I2C Write | `<addr> <send> <n> iicw -> <bool>` : writes n bytes (0..4) to i2c at addr using send in big-endian order. Result of write is true if ok, false if fault. |128  
-|`delay`|   
+|`delay`| Millisecond delay | <milliseconds> delay : suspen execution for milliseconds. Resolution is 10mS.  
 |`spir`|   
 |`spi` |  
 |`rdio`| Local Input Read | `rdio -> x`, puts 6 bits on stack, active high 
