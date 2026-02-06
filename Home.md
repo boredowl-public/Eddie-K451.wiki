@@ -49,18 +49,18 @@ The codes for each segment are:
 | g | 0x08 |   
 | (dp) | 0x80 |   
 
-Common Digit Combinations (Segment On/Off) 
-0: a, b, c, d, e, f
-1: b, c
-2: a, b, d, e, g
-3: a, b, c, d, g
-4: b, c, f, g
-5: a, c, d, f, g
-6: a, c, d, e, f, g
-7: a, b, c
-8: a, b, c, d, e, f, g
-9: a, b, c, d, f, g
-
-Add each of the segment codes together to get the required display code.   
+Common Digit Combinations (Segment On/Off)    
+0: a, b, c, d, e, f   
+1: b, c   
+2: a, b, d, e, g   
+3: a, b, c, d, g   
+4: b, c, f, g   
+5: a, c, d, f, g   
+6: a, c, d, e, f, g   
+7: a, b, c   
+8: a, b, c, d, e, f, g   
+9: a, b, c, d, f, g   
+   
+Add each of the segment codes together to get the required display code.      
 
 So for example to display 0, a(0x02)+b(0x01)+c(0x40)+d(0x20)+e(0x10)+f(0x04) => 0x77
