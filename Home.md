@@ -26,8 +26,8 @@ K4-51 System Words:
 |------|----------|------|
 |`iicr`| I2C Read | `<addr> <n> iicr -> <buffer>` : reads n bytes from i2c at addr into buffer. Address of buffer is pushed |  
 |`iicw`| I2C Write | `<addr> <send> <n> iicw -> <bool>` : writes n bytes (0..4) to i2c at addr using send in big-endian order. Result of write is true if ok, false if fault. |128  
-|`delay`| Millisecond delay | <milliseconds> delay : suspen execution for milliseconds. Resolution is 10mS.  
+|`delay`| Millisecond delay | <milliseconds> delay : suspend execution for milliseconds. Resolution is 10mS.  
 |`spir`|   
-|`spi` |  
+|`spi` | SPI IO Write | The SPI output requires three bytes supplied as a 24 bit (six hexadecimal digits) number. This number is formed as 0xQQ80ZZ. 'QQ' is the OP1-OP8 bit vector (with OP1 being LSB). The second byte 0x80 is a command to the IO chip and will not need to be varied. The last byte is the seven segment status display code. See notes below describing these codes in detail. For example: `0x3e8001 spi` turns on output 1 and displays 'E' on the seven segment display. 
 |`rdio`| Local Input Read | `rdio -> x`, puts 6 bits on stack, active high 
 |`wrio`| Local Output Write | `true 1 wrio`, turns the SW output off; `false 1 wrio`, turns the SW output on  
