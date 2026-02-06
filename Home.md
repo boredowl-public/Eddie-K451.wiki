@@ -28,7 +28,7 @@ K4-51 System Words:
 |`iicw`| I2C Write | `<addr> <send> <n> iicw -> <bool>` : writes n bytes (0..4) to i2c at addr using send in big-endian order. Result of write is true if ok, false if fault. |128  
 |`delay`| Millisecond delay | <milliseconds> delay : suspend execution for milliseconds. Resolution is 10mS.  
 |`spir`|   
-|`spi` | SPI IO Write | The SPI output requires three bytes supplied as a 24 bit (six hexadecimal digits) number. This number is formed as 0xQQ80ZZ. 'QQ' is the OP1-OP8 bit vector (with OP1 being LSB). The second byte 0x80 is a command to the IO chip and will not need to be varied. The last byte is the seven segment status display code. See notes below describing these codes in detail. For example: `0x3e8001 spi` turns on output 1 and displays 'E' on the seven segment display. 
+|`spi` | SPI IO Write | The SPI output requires three bytes supplied as a 24 bit (six hexadecimal digits) number. This number is formed as 0xQQ80ZZ. 'QQ' is the OP1-OP8 bit vector (with OP1 being LSB). The second byte 0x80 is a command to the IO chip. Use the value 0x80 to change the IO, and 0x00 to bypass the IO chip. The last byte is the seven segment status display code. See notes below describing these codes in detail. For example: `0x3e8001 spi` turns on output 1 and displays 'E' on the seven segment display. 
 |`rdio`| Local Input Read | `rdio -> x`, puts 6 bits on stack, active high 
 |`wrio`| Local Output Write | `true 1 wrio`, turns the SW output off; `false 1 wrio`, turns the SW output on  
 
@@ -49,4 +49,18 @@ The codes for each segment are:
 | g | 0x08 |   
 | (dp) | 0x80 |   
 
-So for example 
+Common Digit Combinations (Segment On/Off) 
+0: a, b, c, d, e, f
+1: b, c
+2: a, b, d, e, g
+3: a, b, c, d, g
+4: b, c, f, g
+5: a, c, d, f, g
+6: a, c, d, e, f, g
+7: a, b, c
+8: a, b, c, d, e, f, g
+9: a, b, c, d, f, g
+
+Add each of the segment codes together to get the required display code.   
+
+So for example to display 0, a(0x02)+b(0x01)+c(0x40)+d(0x20)+e(0x10)+f(0x04) => 0x77
