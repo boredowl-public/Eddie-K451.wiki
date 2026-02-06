@@ -30,4 +30,4 @@ K4-51 System Words:
 |`spir`|   
 |`spi` |  
 |`rdio`| Local Input Read | `rdio -> x`, puts 6 bits on stack, active high 
-|`wrio`|   
+|`wrio`| Local Output Write | `true 1 wrio`, turns the SW output off; `false 1 wrio`, turns the SW output on  
