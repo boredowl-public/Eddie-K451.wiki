@@ -33,7 +33,7 @@ K4-51 System Words:
 |`wrio`| Local Output Write | `true 1 wrio`, turns the SW output off; `false 1 wrio`, turns the SW output on  
 
 
- --a--
+` --a--
 |     |    
 f     b   
 |     |    
@@ -41,7 +41,7 @@ f     b
 |     |    
 e     c   
 |     |    
- --d--    (dp)
+ --d--    (dp)`
 
 A seven segment display is made of seven LED segments labelled 'a' to 'g' as in the sketch above. The codes for each segment are:    
 
