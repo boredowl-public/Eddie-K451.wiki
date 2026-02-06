@@ -42,8 +42,7 @@ K4-51 System Words:
 `e     c`      
 `|     |`       
 ` --d--    (dp)`   
-
-A seven segment display is made of seven LED segments labelled 'a' to 'g' as in the sketch above. The codes for each segment are:    
+<img width="149" height="200" alt="image" src="https://github.com/user-attachments/assets/f4e5a4dd-a2a4-4068-a80f-9e071fd3dfa8" />A seven segment display is made of seven LED segments labelled 'a' to 'g' as in the sketch above. The codes for each segment are:    
 
 | Segment | Code/Bit |  
 |---------|----------|  
