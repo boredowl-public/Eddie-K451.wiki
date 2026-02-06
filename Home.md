@@ -31,3 +31,27 @@ K4-51 System Words:
 |`spi` | SPI IO Write | The SPI output requires three bytes supplied as a 24 bit (six hexadecimal digits) number. This number is formed as 0xQQ80ZZ. 'QQ' is the OP1-OP8 bit vector (with OP1 being LSB). The second byte 0x80 is a command to the IO chip and will not need to be varied. The last byte is the seven segment status display code. See notes below describing these codes in detail. For example: `0x3e8001 spi` turns on output 1 and displays 'E' on the seven segment display. 
 |`rdio`| Local Input Read | `rdio -> x`, puts 6 bits on stack, active high 
 |`wrio`| Local Output Write | `true 1 wrio`, turns the SW output off; `false 1 wrio`, turns the SW output on  
+
+
+ --a--
+|     |    
+f     b   
+|     |    
+ --g--     
+|     |    
+e     c   
+|     |    
+ --d--    (dp)
+
+A seven segment display is made of seven LED segments labelled 'a' to 'g' as in the sketch above. The codes for each segment are:    
+
+Segment | Code/Bit |
+a | 0x02
+b | 0x01
+c | 0x40
+d | 0x20
+e | 0x10
+f | 0x04
+g | 0x08
+(dp) | 0x80
+So for example 
