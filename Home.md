@@ -45,7 +45,8 @@ e     c
 
 A seven segment display is made of seven LED segments labelled 'a' to 'g' as in the sketch above. The codes for each segment are:    
 
-| Segment | Code/Bit |
+| Segment | Code/Bit |  
+|---------|----------|  
 | a | 0x02 |   
 | b | 0x01 |   
 | c | 0x40 |   
